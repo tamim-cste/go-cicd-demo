@@ -115,4 +115,12 @@ jobs:
       - name: Secret scan (Gitleaks)
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
-            detect --source=/repo --redact --verbose  
+            detect --source=/repo --redact --verbose 
+
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image
+        run: docker build -t go-cicd-demo:ci .
